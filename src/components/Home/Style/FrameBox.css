@@ -1,0 +1,14 @@
+.frame-box {
+  height: 100%;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.frame-image {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
