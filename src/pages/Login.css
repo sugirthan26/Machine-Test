@@ -4,6 +4,11 @@
   align-items: center;
 }
 
+.logout-btn {
+  margin-right: 12px;
+}
+
+
 .login-container {
   flex: 1;
   height: 100%;
