@@ -42,16 +42,20 @@ const Home = () => {
   const visibleCountries = filteredCountries.slice(0, visibleCount);
 
   return (
-   <Container fluid className="p-4 px-3 px-md-5 centered-container">
-
+    <Container fluid className="p-4 px-3 px-md-5 centered-container">
+      <Button variant="outline-dark" size="sm" onClick={handleLogout}>
+        Logout
+      </Button>
       <Row className="align-items-center justify-content-between py-3">
         <Col>
           <h5 className="fw-bold">Countries</h5>
         </Col>
-        <Col className="d-flex justify-content-end">
+        <Col className="d-flex justify-content-end align-items-center gap-3">
+
           <Filter selected={selectedRegion} onChange={handleRegionChange} />
         </Col>
       </Row>
+
       <div className="welcome-line-wrapper text-center my-5">
         <div className="welcome-line-container d-flex align-items-center justify-content-center">
           <div className="left-line"></div>
@@ -65,7 +69,7 @@ const Home = () => {
           <FrameBox />
         </Col>
 
-               <Col xs={12} md={8} className="order-2 order-md-1 mb-4 mb-md-0">
+        <Col xs={12} md={8} className="order-2 order-md-1 mb-4 mb-md-0">
           <div className="slider-box h-100">
             <Slider />
           </div>
@@ -78,64 +82,64 @@ const Home = () => {
         </div>
       ) : (
         <>
-        <Row className="mt-4">
-  {visibleCountries.map((country, idx) => (
-    <Col key={idx} xs={12} md={6} lg={6} className="mb-4">
-      <div 
-        className="country-card" 
-        style={{ 
-          width: '100%', 
-          height: '130px', 
-          opacity: 1,
-          margin: '0 auto'
-        }}
-      >
-        <div 
-          className="flag-container" 
-          style={{ 
-            width: '127px', 
-            height: '96px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            overflow: 'hidden'
-          }}
-        >
-          <img 
-            src={country.flag} 
-            alt={`${country.name} flag`} 
-            style={{ 
-              width: '100%', 
-              height: '100%', 
-              objectFit: 'cover' 
-            }}
-            onError={(e) => {
-              e.target.src = 'https://via.placeholder.com/127x96?text=Flag+Missing';
-            }}
-          />
-        </div>
-        <div className="country-info">
-          <h5>{country.name}</h5>
-          <p>{country.region}</p>
-        </div>
-      </div>
-    </Col>
-  ))}
-</Row>
+          <Row className="mt-4">
+            {visibleCountries.map((country, idx) => (
+              <Col key={idx} xs={12} md={6} lg={6} className="mb-4">
+                <div
+                  className="country-card"
+                  style={{
+                    width: '100%',
+                    height: '130px',
+                    opacity: 1,
+                    margin: '0 auto'
+                  }}
+                >
+                  <div
+                    className="flag-container"
+                    style={{
+                      width: '127px',
+                      height: '96px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      overflow: 'hidden'
+                    }}
+                  >
+                    <img
+                      src={country.flag}
+                      alt={`${country.name} flag`}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover'
+                      }}
+                      onError={(e) => {
+                        e.target.src = 'https://via.placeholder.com/127x96?text=Flag+Missing';
+                      }}
+                    />
+                  </div>
+                  <div className="country-info">
+                    <h5>{country.name}</h5>
+                    <p>{country.region}</p>
+                  </div>
+                </div>
+              </Col>
+            ))}
+          </Row>
 
 
-       {visibleCount < filteredCountries.length && (
-  <div className="load-more-container">
-    <button onClick={handleLoadMore} className="load-more-button">
-      Load more
-    </button>
-  </div>
-)}
+          {visibleCount < filteredCountries.length && (
+            <div className="load-more-container">
+              <button onClick={handleLoadMore} className="load-more-button">
+                Load more
+              </button>
+            </div>
+          )}
 
         </>
       )}
 
-      <Footer/>
+      <Footer />
     </Container>
   );
 };
